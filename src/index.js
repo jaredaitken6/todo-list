@@ -10,6 +10,8 @@ import { todoItemsArray } from "./todo-item.js";
 import { allProjects } from "./todo-item-projects.js";
 import { getTodoItems } from "./local-browser-storage.js";
 import { getTodoProjects } from "./local-browser-storage.js";
+import "./ui.js";
+
 
 // todoItem.greet();
 console.log("allProjects array");
