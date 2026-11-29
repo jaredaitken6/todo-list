@@ -8,7 +8,20 @@ import { allProjects } from "./todo-item-projects.js";
 document.addEventListener('DOMContentLoaded', () => {
 
 // the project folders ui
-    const taskFolderList = document.getElementById('task-folder-list');
+    const homePageContentDiv = document.getElementById('content');
+    const mainTodoProjectsPage = document.createElement('main');
+    mainTodoProjectsPage.className = 'todo-projects-page';
+    const taskFolderSection = document.createElement('section');
+    taskFolderSection.className = 'folder-column';
+    const taskFolderList = document.createElement('ul');
+    taskFolderList.id = 'task-folder-list';
+
+    homePageContentDiv.append(mainTodoProjectsPage);
+
+    mainTodoProjectsPage.append(taskFolderSection);
+
+    taskFolderSection.append(taskFolderList);
+
 
     allProjects.forEach((project) => {
 
@@ -40,6 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 // a button to input a note 
+
+const todoProjectButton = document.createElement('button');
+todoProjectButton.className = 'new-note-btn';
+todoProjectButton.type = 'button';
+todoProjectButton.textContent = 'NEW NOTE';
+
+mainTodoProjectsPage.prepend(todoProjectButton);
+
+
 
 
 

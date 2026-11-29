@@ -210,6 +210,8 @@ p, h1, h2, h3, h4, h5, h6 {
     --secondary-bg-app: #303645;
     --border-subtle: #585c678a;
     --text-primary: #e1e5ee;
+    --accent-primary: #819744;
+    --accent-hover: #6e813c;
 }
 
 body {
@@ -228,6 +230,12 @@ body {
     padding-top: 1rem;
     gap: 1rem;
     list-style-type: none;
+}
+
+.todo-projects-page {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
 }
 
 .todo-project {
@@ -262,6 +270,24 @@ body {
     background: transparent;
     font-family: var(--font-heading);
     color: var(--text-primary);
+}
+
+.new-note-btn {
+    cursor: pointer;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 0.2rem;
+    padding: 0.5rem 1.5rem;
+    background-color: var(--accent-primary);
+    font-size: 1.2rem;
+    align-self: center;
+    transition: background-color 0.4s ease;
+}
+
+.new-note-btn:hover,
+.new-note-btn:focus-visible {
+  background-color: var(--accent-hover);
 }
 
 
