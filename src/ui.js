@@ -53,11 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 // a button to input a note 
-
 const todoProjectButton = document.createElement('button');
 todoProjectButton.className = 'new-note-btn';
 todoProjectButton.type = 'button';
-todoProjectButton.textContent = 'NEW NOTE';
+todoProjectButton.textContent = 'NEW TODO';
 
 mainTodoProjectsPage.prepend(todoProjectButton);
 

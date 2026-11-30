@@ -67,10 +67,38 @@
         </section>
     </main> -->
 
+
+
     <div id="content">
+        <div class="new-todo-panel-page">
+            <div class="new-todo-panel">
+                <form id="new-todo-form">
+                    <div>
+                        <label for="todo-name">Name of todo</label>
+                        <input type="text" id="todo-name" name="todoName" required />
+                    </div>
 
+                    <div>
+                        <label for="folder">Folder</label>
+                        <select id="folder" name="category" required>
+                        <option value="">Select a folder</option>
+                        </select>
+                    </div>
 
-    
+                    <div>
+                        <label for="due-date">Due date</label>
+                        <input type="date" id="due-date" name="dueDate" />
+                    </div>
+
+                    <div>
+                        <label for="todo-description">Description</label>
+                        <textarea id="todo-description" name="todoDescription" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit">SAVE</button>
+                </form>
+            </div>
+        </div>
     </div>
 </body>
 </html>

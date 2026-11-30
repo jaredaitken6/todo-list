@@ -209,9 +209,13 @@ p, h1, h2, h3, h4, h5, h6 {
     --bg-app: #2b303a;
     --secondary-bg-app: #303645;
     --border-subtle: #585c678a;
+    --border-focus-subtle: #6e7382f8;
     --text-primary: #e1e5ee;
     --accent-primary: #819744;
     --accent-hover: #6e813c;
+    --main-font-size: 1.2rem;
+    --input-font-size: 1rem;
+    --delete-btn-font-size: 2rem;
 }
 
 body {
@@ -243,14 +247,14 @@ body {
     /* gap: 7px; */
     background-color: var(--secondary-bg-app);
     padding: 0.70rem 1rem;
-    border-radius: 0.75rem;
+    border-radius: 0.4rem;
     border: 1px solid var(--border-subtle);
 }
 
 .todo-project-btn {
     flex: 1;
     text-align: left;
-    font-size: 1.2rem;
+    font-size: var(--main-font-size);
     border: none;
     border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 0.3rem;
@@ -261,7 +265,7 @@ body {
     height: auto;
     line-height: 0.7;
     border: none;
-    font-size: 2rem;
+    font-size: var(--delete-btn-font-size);
 }
 
 .todo-project-btn, .project-delete-btn {
@@ -280,7 +284,7 @@ body {
     border-radius: 0.2rem;
     padding: 0.5rem 1.5rem;
     background-color: var(--accent-primary);
-    font-size: 1.2rem;
+    font-size: var(--main-font-size);
     align-self: center;
     transition: background-color 0.4s ease;
 }
@@ -290,5 +294,79 @@ body {
   background-color: var(--accent-hover);
 }
 
+.new-todo-panel-page {
+    width: 100%;      
+    max-width: 680px;   
+    margin: 0 auto;
+    padding-top: 2rem;
+}
+
+.new-todo-panel {
+    padding: 1.5rem;
+    background-color: #1f1f27;
+    color: var(--text-primary);
+    border-radius: 1rem;
+    font-family: var(--font-heading);
+}
+
+#new-todo-form div {
+    display: flex;
+    flex-direction: column;
+}
+
+#new-todo-form {
+    width: 100%;
+    max-width: 880px;
+    font-size: var(--main-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem
+}
+
+#new-todo-form input,  #new-todo-form select, #new-todo-form textarea {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--secondary-bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    padding: 0.5rem;
+    font-size: var(--input-font-size);
+    transition: border-color 0.2s ease;
+}
+
+#new-todo-form textarea {
+    resize: none;
+}
+
+#new-todo-form input:focus,  #new-todo-form select:focus, #new-todo-form textarea:focus {
+  border-color: var(--border-focus-subtle);
+  outline: none;
+}
+
+#new-todo-form button {
+    cursor: pointer;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 0.2rem;
+    padding: 0.5rem 1.5rem;
+    background-color: var(--accent-primary);
+    font-size: var(--main-font-size);
+    transition: background-color 0.4s ease;
+}
+
+#new-todo-form button:hover,
+#new-todo-form button:focus-visible {
+  background-color: var(--accent-hover);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) saturate(100%) invert(96%) sepia(2%) saturate(839%) hue-rotate(187deg) brightness(95%) contrast(97%);
+  cursor: pointer;
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
 
 
