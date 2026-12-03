@@ -213,6 +213,8 @@ p, h1, h2, h3, h4, h5, h6 {
     --text-primary: #e1e5ee;
     --accent-primary: #819744;
     --accent-hover: #6e813c;
+    --red-alert: #C0392B;
+    --red-alert-hover: #91281d;
     --main-font-size: 1.2rem;
     --input-font-size: 1rem;
     --delete-btn-font-size: 2rem;
@@ -276,6 +278,12 @@ body {
     color: var(--text-primary);
 }
 
+.new-note-btn-div {
+    display: flex;
+    justify-content: center;
+    padding-top: 2rem;
+}
+
 .new-note-btn {
     cursor: pointer;
     font-family: var(--font-heading);
@@ -299,6 +307,7 @@ body {
     max-width: 680px;   
     margin: 0 auto;
     padding-top: 2rem;
+
 }
 
 .new-todo-panel {
@@ -367,6 +376,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 input[type="date"] {
   color-scheme: dark;
+}
+
+.hidden {
+    display: none;
+}
+
+.btn-background-color {
+    background-color: var(--red-alert);
+}
+
+.btn-background-color:hover,
+.btn-background-color:focus-visible {
+  background-color: var(--red-alert-hover);
 }
 
 

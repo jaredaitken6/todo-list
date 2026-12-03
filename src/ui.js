@@ -4,6 +4,10 @@ loop through the allProjects array and append the list element with that corresp
 */
 
 import { allProjects } from "./todo-item-projects.js";
+import { whenNewNoteClicked } from "./new-todo-btn.js";
+
+
+
 // populates on page load
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -53,16 +57,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 // a button to input a note 
+const todoProjectButtonDiv = document.createElement('div');
+todoProjectButtonDiv.className = 'new-note-btn-div';
 const todoProjectButton = document.createElement('button');
 todoProjectButton.className = 'new-note-btn';
 todoProjectButton.type = 'button';
 todoProjectButton.textContent = 'NEW TODO';
+// when new note project button is clicked, function from new-todo-btn.js runs
+// add click event listener to new note button
+todoProjectButton.addEventListener('click', whenNewNoteClicked);
 
-mainTodoProjectsPage.prepend(todoProjectButton);
+homePageContentDiv.prepend(todoProjectButtonDiv);
+todoProjectButtonDiv.append(todoProjectButton);
 
+// the new todo form
 
+const newTodoPanelPage = document.createElement('div');
+newTodoPanelPage.className = 'new-todo-panel-page hidden';
 
+const newTodoPanel = document.createElement('div');
+newTodoPanel.className = 'new-todo-panel';
 
+const newTodoForm = document.createElement('form');
+newTodoForm.id = 'new-todo-form';
+
+const divForTodoName = document.createElement('div');
+const divForSelectAFolder = document.createElement('div');
+const divForDueDate = document.createElement('div');
+const divForTodoDescription = document.createElement('div');
+
+const labelForTodoName = document.createElement('label');
+labelForTodoName.setAttribute('for', 'todo-name');
+labelForTodoName.textContent = 'Name of todo';
+
+const inputForTodoName = document.createElement('input');
+inputForTodoName.setAttribute('name', 'todoName');
+inputForTodoName.type = 'text';
+inputForTodoName.id = 'todo-name';
+
+const labelForSelectAFolder = document.createElement('label');
+labelForSelectAFolder.setAttribute('for', 'folder');
+labelForSelectAFolder.textContent = 'Select a folder';
+
+const selectForSelectAFolder = document.createElement('select');
+selectForSelectAFolder.setAttribute('name', 'category');
+selectForSelectAFolder.setAttribute('required', '');
+selectForSelectAFolder.id = 'Folder';
+
+const labelForDueDate = document.createElement('label');
+labelForDueDate.setAttribute('for', 'due-date');
+labelForDueDate.textContent = 'Due Date';
+
+const inputForDueDate = document.createElement('input');
+inputForDueDate.setAttribute('name', 'dueDate');
+inputForDueDate.type = 'date';
+inputForDueDate.id = 'due-date';
+
+const labelForDescription = document.createElement('label');
+labelForDescription.setAttribute('for', 'todo-description');
+labelForDescription.textContent = 'Description';
+
+const inputForDescription = document.createElement('textarea');
+inputForDescription.setAttribute('name', 'todoDescription');
+inputForDescription.setAttribute('rows', '4');
+inputForDescription.id = 'todo-description';
+
+const saveTodoButton = document.createElement('button');
+saveTodoButton.type = 'submit';
+saveTodoButton.textContent = 'SAVE';
+
+homePageContentDiv.insertBefore(newTodoPanelPage, homePageContentDiv.children[1]);
+newTodoPanelPage.append(newTodoPanel);
+newTodoPanel.append(newTodoForm);
+newTodoForm.append(divForTodoName, divForSelectAFolder, divForDueDate, divForTodoDescription, saveTodoButton);
+
+divForTodoName.append(labelForTodoName, inputForTodoName);
+divForSelectAFolder.append(labelForSelectAFolder, selectForSelectAFolder);
+divForDueDate.append(labelForDueDate, inputForDueDate);
+divForTodoDescription.append(labelForDescription, inputForDescription);
 
 
 });
+
+
+
