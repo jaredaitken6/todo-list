@@ -6,8 +6,6 @@ loop through the allProjects array and append the list element with that corresp
 import { allProjects } from "./todo-item-projects.js";
 import { whenNewNoteClicked } from "./new-todo-btn.js";
 
-
-
 // populates on page load
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -99,10 +97,14 @@ const labelForSelectAFolder = document.createElement('label');
 labelForSelectAFolder.setAttribute('for', 'folder');
 labelForSelectAFolder.textContent = 'Select a folder';
 
-const selectForSelectAFolder = document.createElement('select');
-selectForSelectAFolder.setAttribute('name', 'category');
-selectForSelectAFolder.setAttribute('required', '');
-selectForSelectAFolder.id = 'Folder';
+const selectForSelectAFolder = document.createElement('input');
+selectForSelectAFolder.setAttribute('name', 'projectFolder');
+selectForSelectAFolder.setAttribute('list', 'folders');
+selectForSelectAFolder.setAttribute('placeholder', 'choose a folder');
+selectForSelectAFolder.id = 'folder';
+
+const optionsForSelectAFolder = document.createElement('datalist');
+optionsForSelectAFolder.id = 'folders';
 
 const labelForDueDate = document.createElement('label');
 labelForDueDate.setAttribute('for', 'due-date');
@@ -132,9 +134,21 @@ newTodoPanel.append(newTodoForm);
 newTodoForm.append(divForTodoName, divForSelectAFolder, divForDueDate, divForTodoDescription, saveTodoButton);
 
 divForTodoName.append(labelForTodoName, inputForTodoName);
-divForSelectAFolder.append(labelForSelectAFolder, selectForSelectAFolder);
+divForSelectAFolder.append(labelForSelectAFolder, selectForSelectAFolder, optionsForSelectAFolder);
 divForDueDate.append(labelForDueDate, inputForDueDate);
 divForTodoDescription.append(labelForDescription, inputForDescription);
+
+// append option elements to optionsForSelectAFolder from the all projects array
+
+allProjects.forEach((project) => {
+
+    const projectFolderOption = document.createElement('option');
+    projectFolderOption.setAttribute('value', project.name);
+
+    optionsForSelectAFolder.append(projectFolderOption);
+
+
+});
 
 
 });
