@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('getTodoItems()');
   console.log(getTodoItems());
   console.log('getTodoProjects()');
-  console.log(getTodoProjects()[0]);
+  console.log(getTodoProjects());
   console.log('the todo items array');
   console.log(todoItemsArray);
 

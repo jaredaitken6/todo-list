@@ -3,7 +3,7 @@ notes
 loop through the allProjects array and append the list element with that corresponds to the project name
 */
 
-import { allProjects } from "./todo-item-projects.js";
+import { allProjects, addNewTodoInFolder } from "./todo-item-projects.js";
 import { whenNewNoteClicked } from "./new-todo-btn.js";
 import { addTodo, createTodoItem  } from "./todo-item.js";
 import { setTodoItems, setTodoProjects } from "./local-browser-storage.js"
@@ -89,6 +89,8 @@ newTodoForm.addEventListener('submit', (event) => {
 
     addTodo(createTodoItem(data.todoName, data.todoDescription, data.projectFolder, data.dueDate));
 
+    addNewTodoInFolder();
+
     setTodoItems(todoItemsArray);
     setTodoProjects(allProjects);
 
@@ -165,7 +167,7 @@ allProjects.forEach((project) => {
 
 });
 
-
+addNewTodoInFolder();
 
 
 });
