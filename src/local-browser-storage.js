@@ -1,7 +1,7 @@
 // import { todoItem } from "./todo-item.js";
-import { todoItemsArray } from "./todo-item.js";
+// import { todoItemsArray } from "./todo-item.js";
 // import { newProject, allProjects } from "./todo-item-projects.js";
-import { allProjects } from "./todo-item-projects.js";
+// import { allProjects } from "./todo-item-projects.js";
 
 // checking to see if local storage is available
 function storageAvailable(type) {
@@ -70,22 +70,20 @@ export function getTodoProjects() {
 // store 2 arrays. one for todoItems and one for todo Projects
 
 // a function to set the todo items to local storage
-function setTodoItems(todoItems) {
+export function setTodoItems(todoItems) {
     localStorage.setItem("todoItems", JSON.stringify(todoItems));
 }
 
 // a function to set the todo projects to local storage
-function setTodoProjects(todoProjects) {
+export function setTodoProjects(todoProjects) {
     localStorage.setItem("todoProjects", JSON.stringify(todoProjects));
 }
 
-setTodoItems(todoItemsArray);
-setTodoProjects(allProjects);
+// setTodoItems(todoItemsArray);
+// setTodoProjects(allProjects);
 
 getTodoItems();
 getTodoProjects();
-
-
 
 
 // todoItems() is an empty array. You need to put the todoList data into it using setItem("todoData", )

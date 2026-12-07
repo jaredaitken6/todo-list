@@ -11,7 +11,8 @@ import { allProjects } from "./todo-item-projects.js";
 import { getTodoItems } from "./local-browser-storage.js";
 import { getTodoProjects } from "./local-browser-storage.js";
 import "./ui.js";
-
+import { format } from "date-fns";
+import "./new-todo-form.js"
 
 // todoItem.greet();
 console.log("allProjects array");

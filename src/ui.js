@@ -5,6 +5,9 @@ loop through the allProjects array and append the list element with that corresp
 
 import { allProjects } from "./todo-item-projects.js";
 import { whenNewNoteClicked } from "./new-todo-btn.js";
+import { addTodo, createTodoItem  } from "./todo-item.js";
+import { setTodoItems, setTodoProjects } from "./local-browser-storage.js"
+import { todoItemsArray } from "./todo-item.js";
 
 // populates on page load
 document.addEventListener('DOMContentLoaded', () => {
@@ -78,6 +81,20 @@ newTodoPanel.className = 'new-todo-panel';
 
 const newTodoForm = document.createElement('form');
 newTodoForm.id = 'new-todo-form';
+newTodoForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(newTodoForm);
+    const data = Object.fromEntries(formData);
+
+    addTodo(createTodoItem(data.todoName, data.todoDescription, data.projectFolder, data.dueDate));
+
+    setTodoItems(todoItemsArray);
+    setTodoProjects(allProjects);
+
+    newTodoForm.reset();
+    console.log('Form submitted!', createTodoItem(data.todoName, data.todoDescription, data.projectFolder, data.dueDate));
+});
 
 const divForTodoName = document.createElement('div');
 const divForSelectAFolder = document.createElement('div');
@@ -138,8 +155,7 @@ divForSelectAFolder.append(labelForSelectAFolder, selectForSelectAFolder, option
 divForDueDate.append(labelForDueDate, inputForDueDate);
 divForTodoDescription.append(labelForDescription, inputForDescription);
 
-// append option elements to optionsForSelectAFolder from the all projects array
-
+// select a folder dropdown
 allProjects.forEach((project) => {
 
     const projectFolderOption = document.createElement('option');
@@ -147,8 +163,9 @@ allProjects.forEach((project) => {
 
     optionsForSelectAFolder.append(projectFolderOption);
 
-
 });
+
+
 
 
 });
