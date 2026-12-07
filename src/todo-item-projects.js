@@ -3,7 +3,7 @@ import { todoItemsArray } from "./todo-item.js";
 import { isEmpty } from './checkInputEmpty.js';
 
 export const allProjects = [
-    { id: crypto.randomUUID(), name: "Default" }
+    // { id: crypto.randomUUID(), name: "Default" }
 ];
 
 // this is putting todo items into the right folder

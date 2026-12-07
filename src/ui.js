@@ -8,10 +8,11 @@ import { whenNewNoteClicked } from "./new-todo-btn.js";
 import { addTodo, createTodoItem  } from "./todo-item.js";
 import { setTodoItems, setTodoProjects } from "./local-browser-storage.js"
 import { todoItemsArray } from "./todo-item.js";
+import { getTodoProjects } from "./local-browser-storage.js"
 
 // populates on page load
 document.addEventListener('DOMContentLoaded', () => {
-
+allProjects.push(...getTodoProjects())
 // the project folders ui
     const homePageContentDiv = document.getElementById('content');
     const mainTodoProjectsPage = document.createElement('main');
