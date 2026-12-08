@@ -2,7 +2,7 @@
 import { todoItemsArray } from "./todo-item.js";
 import { isEmpty } from './checkInputEmpty.js';
 
-export const allProjects = [
+export let allProjects = [
     // { id: crypto.randomUUID(), name: "Default" }
 ];
 

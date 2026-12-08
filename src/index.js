@@ -13,6 +13,7 @@ import { getTodoProjects } from "./local-browser-storage.js";
 import "./ui.js";
 import { format } from "date-fns";
 import "./new-todo-form.js"
+import { contentDiv } from "./delete-folder-btn.js"
 
 // todoItem.greet();
 console.log("allProjects array");
@@ -23,5 +24,7 @@ console.log("localStorage todoItems array");
 console.log(getTodoItems());
 console.log("localStorage todoProjects array");
 console.log(getTodoProjects());
+
+console.log(contentDiv);
 
 
