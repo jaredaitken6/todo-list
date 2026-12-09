@@ -108,6 +108,8 @@ const divForSelectAFolder = document.createElement('div');
 divForSelectAFolder.id = 'folder-dropdown';
 divForSelectAFolder.className = 'dropdown';
 
+// except if clicked on input wrapper, do not close
+
 function toggleMenu() {
     optionsForSelectAFolder.classList.toggle('is-closed');
 }
@@ -116,10 +118,15 @@ function closeDropdown() {
     optionsForSelectAFolder.classList.add('is-closed');
 }
 
+function openDropdown() {
+    optionsForSelectAFolder.classList.remove('is-closed');
+}
+
 const divForInputWrapper = document.createElement('div');
 divForInputWrapper.className = 'input-wrapper';
 divForInputWrapper.addEventListener('click', () => {
-    toggleMenu();
+    // toggleMenu();
+    openDropdown();
     // change it to just turn open when clicked
 });
 
@@ -129,6 +136,8 @@ document.addEventListener('click', (event) => {
     closeDropdown();
   }
 });
+
+// !divForInputWrapper.contains(event.target) ||  || !optionsForSelectAFolder.contains(event.target)
 
 const divForDueDate = document.createElement('div');
 const divForTodoDescription = document.createElement('div');
