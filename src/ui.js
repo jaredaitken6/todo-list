@@ -103,7 +103,14 @@ newTodoForm.addEventListener('submit', (event) => {
 });
 
 const divForTodoName = document.createElement('div');
+
 const divForSelectAFolder = document.createElement('div');
+divForSelectAFolder.id = 'folder-dropdown';
+divForSelectAFolder.className = 'dropdown';
+
+const divForInputWrapper = document.createElement('div');
+divForInputWrapper.className = 'input-wrapper';
+
 const divForDueDate = document.createElement('div');
 const divForTodoDescription = document.createElement('div');
 
@@ -119,15 +126,19 @@ inputForTodoName.id = 'todo-name';
 const labelForSelectAFolder = document.createElement('label');
 labelForSelectAFolder.setAttribute('for', 'folder');
 labelForSelectAFolder.textContent = 'Select a folder';
+labelForSelectAFolder.className = 'select-a-folder-label';
 
 const selectForSelectAFolder = document.createElement('input');
 selectForSelectAFolder.setAttribute('name', 'projectFolder');
 selectForSelectAFolder.setAttribute('list', 'folders');
 selectForSelectAFolder.setAttribute('placeholder', 'choose a folder');
+selectForSelectAFolder.setAttribute('autocomplete', 'off');
 selectForSelectAFolder.id = 'folder';
+selectForSelectAFolder.className = 'folder-input';
 
-const optionsForSelectAFolder = document.createElement('datalist');
-optionsForSelectAFolder.id = 'folders';
+const optionsForSelectAFolder = document.createElement('ul');
+optionsForSelectAFolder.id = 'folder-menu';
+optionsForSelectAFolder.className = 'dropdown-menu';
 
 const labelForDueDate = document.createElement('label');
 labelForDueDate.setAttribute('for', 'due-date');
@@ -151,22 +162,30 @@ const saveTodoButton = document.createElement('button');
 saveTodoButton.type = 'submit';
 saveTodoButton.textContent = 'SAVE';
 
+const spanForDownArrow = document.createElement('span');
+spanForDownArrow.textContent = '▾';
+
+
+{/* <span class="dropdown-arrow" aria-hidden="true">▾</span> */}
+
 homePageContentDiv.insertBefore(newTodoPanelPage, homePageContentDiv.children[1]);
 newTodoPanelPage.append(newTodoPanel);
 newTodoPanel.append(newTodoForm);
 newTodoForm.append(divForTodoName, divForSelectAFolder, divForDueDate, divForTodoDescription, saveTodoButton);
 
 divForTodoName.append(labelForTodoName, inputForTodoName);
-divForSelectAFolder.append(labelForSelectAFolder, selectForSelectAFolder, optionsForSelectAFolder);
+divForSelectAFolder.append(labelForSelectAFolder, divForInputWrapper, optionsForSelectAFolder);
 divForDueDate.append(labelForDueDate, inputForDueDate);
 divForTodoDescription.append(labelForDescription, inputForDescription);
+divForInputWrapper.append(selectForSelectAFolder, spanForDownArrow);
 
 // select a folder dropdown
 allProjects.forEach((project) => {
 
-    const projectFolderOption = document.createElement('option');
+    const projectFolderOption = document.createElement('li');
     projectFolderOption.setAttribute('value', project.name);
-
+    projectFolderOption.textContent = project.name;
+    
     optionsForSelectAFolder.append(projectFolderOption);
 
 });
