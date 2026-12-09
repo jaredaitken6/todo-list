@@ -108,8 +108,27 @@ const divForSelectAFolder = document.createElement('div');
 divForSelectAFolder.id = 'folder-dropdown';
 divForSelectAFolder.className = 'dropdown';
 
+function toggleMenu() {
+    optionsForSelectAFolder.classList.toggle('is-closed');
+}
+
+function closeDropdown() {
+    optionsForSelectAFolder.classList.add('is-closed');
+}
+
 const divForInputWrapper = document.createElement('div');
 divForInputWrapper.className = 'input-wrapper';
+divForInputWrapper.addEventListener('click', () => {
+    toggleMenu();
+    // change it to just turn open when clicked
+});
+
+document.addEventListener('click', (event) => {
+  // Only run if the click was NOT inside dropdown
+  if (!divForInputWrapper.contains(event.target)) {
+    closeDropdown();
+  }
+});
 
 const divForDueDate = document.createElement('div');
 const divForTodoDescription = document.createElement('div');
@@ -164,9 +183,9 @@ saveTodoButton.textContent = 'SAVE';
 
 const spanForDownArrow = document.createElement('span');
 spanForDownArrow.textContent = '▾';
+spanForDownArrow.className = 'dropdown-arrow';
+spanForDownArrow.setAttribute('aria-hidden', 'true');
 
-
-{/* <span class="dropdown-arrow" aria-hidden="true">▾</span> */}
 
 homePageContentDiv.insertBefore(newTodoPanelPage, homePageContentDiv.children[1]);
 newTodoPanelPage.append(newTodoPanel);
