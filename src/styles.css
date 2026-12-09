@@ -419,8 +419,19 @@ input[type="date"] {
     pointer-events: none;
 }
 
+.dropdown-menu {
+    /* display: block; */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
 .dropdown-menu.is-closed {
-  display: none;
+  /* display: none; */
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 

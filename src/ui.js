@@ -126,14 +126,15 @@ const divForInputWrapper = document.createElement('div');
 divForInputWrapper.className = 'input-wrapper';
 divForInputWrapper.addEventListener('click', () => {
     // toggleMenu();
-    openDropdown();
+    
+    closeDropdown();
     // change it to just turn open when clicked
 });
 
 document.addEventListener('click', (event) => {
   // Only run if the click was NOT inside dropdown
   if (!divForInputWrapper.contains(event.target)) {
-    closeDropdown();
+    openDropdown();
   }
 });
 
