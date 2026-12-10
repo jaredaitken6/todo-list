@@ -25,6 +25,6 @@ console.log(getTodoItems());
 console.log("localStorage todoProjects array");
 console.log(getTodoProjects());
 
-console.log(contentDiv);
+// console.log(contentDiv);
 
 

@@ -85,6 +85,7 @@ newTodoPanel.className = 'new-todo-panel';
 
 const newTodoForm = document.createElement('form');
 newTodoForm.id = 'new-todo-form';
+
 newTodoForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -99,7 +100,40 @@ newTodoForm.addEventListener('submit', (event) => {
     setTodoProjects(allProjects);
 
     newTodoForm.reset();
-    console.log('Form submitted!', createTodoItem(data.todoName, data.todoDescription, data.projectFolder, data.dueDate));
+
+    taskFolderList.replaceChildren();
+
+    allProjects.forEach((project) => {
+
+        const todoProjectListElement = document.createElement('li');
+        todoProjectListElement.className = 'todo-project';
+        todoProjectListElement.dataset.id = project.id;
+
+        const todoProjectButton = document.createElement('button');
+        todoProjectButton.className = 'todo-project-btn';
+        todoProjectButton.type = 'button';
+
+        const todoProjectDeleteButton = document.createElement('button');
+        todoProjectDeleteButton.className = 'project-delete-btn';
+        todoProjectDeleteButton.type = 'button';
+
+        // add click event listener to delete folder
+
+        const todoProjectName = document.createElement('span');
+        todoProjectName.className = 'project-name';
+        todoProjectName.textContent = project.name;
+        
+        todoProjectDeleteButton.textContent = '\u00D7';
+
+        taskFolderList.append(todoProjectListElement);
+
+        todoProjectListElement.append(todoProjectButton);
+
+        todoProjectListElement.append(todoProjectDeleteButton);
+
+        todoProjectButton.append(todoProjectName);
+
+    });
 });
 
 const divForTodoName = document.createElement('div');
@@ -107,12 +141,6 @@ const divForTodoName = document.createElement('div');
 const divForSelectAFolder = document.createElement('div');
 divForSelectAFolder.id = 'folder-dropdown';
 divForSelectAFolder.className = 'dropdown';
-
-// except if clicked on input wrapper, do not close
-
-function toggleMenu() {
-    optionsForSelectAFolder.classList.toggle('is-closed');
-}
 
 function closeDropdown() {
     optionsForSelectAFolder.classList.add('is-closed');
@@ -216,9 +244,7 @@ optionsForSelectAFolder.addEventListener('click', (event) => {
 
     const item = event.target.closest('li');
     if (item.tagName === 'LI') {
-        console.log(event.target);
-        console.log(item.value);
-        console.log(item.getAttribute("value"));
+
         selectForSelectAFolder.value = item.getAttribute("value");
     }
         

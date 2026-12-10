@@ -1,5 +1,6 @@
 import { allProjects } from "./todo-item-projects.js"
-import { setTodoProjects, getTodoProjects } from "./local-browser-storage.js"
+import { setTodoProjects, setTodoItems, getTodoProjects, getTodoItems } from "./local-browser-storage.js"
+import { todoItemsArray } from "./todo-item.js";
 
 export const contentDiv = document.getElementById('content');
 
@@ -16,8 +17,9 @@ contentDiv.addEventListener('click', (event) => {
 
 
     // allProjects = allProjects.filter((card) => card.id !== 2);
-    console.log(event);
-    console.log(todoProject);
+    console.log('event');
+    console.log(event.target.closest(".todo-project"));
+    // console.log(todoProject);
 
     const projectId = todoProject.dataset.id;
 
@@ -29,10 +31,49 @@ contentDiv.addEventListener('click', (event) => {
       allProjects.splice(index, 1);
     }
 
-    console.log(allProjects);
+    console.log('todoItemsArray');
+    console.log(todoItemsArray);
 
+    // todoItemsArray.forEach((item, index) => {
+    //   console.log(item.projectId);
+    //   if (item.projectId === projectId) {
+    //     todoItemsArray.splice(index, 1);
+    //     // console.log(index);
+    //   }
+    // });
+
+    for (let i = todoItemsArray.length - 1; i >= 0; i--) {
+      if (todoItemsArray[i].projectId === projectId) {
+        todoItemsArray.splice(i, 1);
+        // console.log(index);
+      }
+    }
+
+    
+    console.log(allProjects);
+    console.log('todoItemsArray');
+    console.log(todoItemsArray);
+// uncomment out this to make program work!!!!
     setTodoProjects(allProjects);
-    console.log(getTodoProjects(allProjects));
+    setTodoItems(todoItemsArray);
+
+    // console.log(getTodoProjects());
+    // console.log(getTodoItems());
+
+    // go through the todo items array and delete the items that have the project name as the folder name
+    // does the todo items array project name match the folder name in the allProjects array
+
+    // numbers = numbers.filter(num => num > 10);
+
+    // if projectId equals item.projectId then delete it from todoItemsArray
+
+    // todoItemsArray.forEach((item) => {
+    //   console.log(item.projectId);
+    // });
+
+    // todoItemsArray = todoItemsArray.filter(item => item.project === projectId);
+
+    // console.log(todoItemsArray);
 
   }
     

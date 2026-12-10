@@ -39,12 +39,6 @@ export function addTodo(todo) {
 // on page load I need to repopulate the the todoItemsArray
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('getTodoItems()');
-  console.log(getTodoItems());
-  console.log('getTodoProjects()');
-  console.log(getTodoProjects());
-  console.log('the todo items array');
-  console.log(todoItemsArray);
 
   todoItemsArray.push(...getTodoItems());
 

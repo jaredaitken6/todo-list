@@ -25,7 +25,6 @@ export function addNewTodoInFolder() {
             theTodoItem.projectId = allProjects[allProjects.length - 1].id;
         }
     });
-    console.log('hi');
 }
 
 
