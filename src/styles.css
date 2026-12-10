@@ -208,6 +208,7 @@ p, h1, h2, h3, h4, h5, h6 {
     --font-heading: "Oswald", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
     --bg-app: #2B303A;
     --secondary-bg-app: #303645;
+    --secondary-bg-app-hover: #262b36;
     --border-subtle: #585c678a;
     --border-focus-subtle: #6e7382f8;
     --text-primary: #e1e5ee;
@@ -432,6 +433,15 @@ input[type="date"] {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+}
+
+.folder-list-item:hover {
+    background-color: var(--secondary-bg-app-hover);
+    cursor: pointer;
+}
+
+.folder-input {
+    cursor: pointer;
 }
 
 

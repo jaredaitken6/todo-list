@@ -125,20 +125,14 @@ function openDropdown() {
 const divForInputWrapper = document.createElement('div');
 divForInputWrapper.className = 'input-wrapper';
 divForInputWrapper.addEventListener('click', () => {
-    // toggleMenu();
-    
     closeDropdown();
-    // change it to just turn open when clicked
 });
 
 document.addEventListener('click', (event) => {
-  // Only run if the click was NOT inside dropdown
   if (!divForInputWrapper.contains(event.target)) {
     openDropdown();
   }
 });
-
-// !divForInputWrapper.contains(event.target) ||  || !optionsForSelectAFolder.contains(event.target)
 
 const divForDueDate = document.createElement('div');
 const divForTodoDescription = document.createElement('div');
@@ -160,7 +154,7 @@ labelForSelectAFolder.className = 'select-a-folder-label';
 const selectForSelectAFolder = document.createElement('input');
 selectForSelectAFolder.setAttribute('name', 'projectFolder');
 selectForSelectAFolder.setAttribute('list', 'folders');
-selectForSelectAFolder.setAttribute('placeholder', 'choose a folder');
+// selectForSelectAFolder.setAttribute('placeholder', 'choose a folder');
 selectForSelectAFolder.setAttribute('autocomplete', 'off');
 selectForSelectAFolder.id = 'folder';
 selectForSelectAFolder.className = 'folder-input';
@@ -196,7 +190,6 @@ spanForDownArrow.textContent = '▾';
 spanForDownArrow.className = 'dropdown-arrow';
 spanForDownArrow.setAttribute('aria-hidden', 'true');
 
-
 homePageContentDiv.insertBefore(newTodoPanelPage, homePageContentDiv.children[1]);
 newTodoPanelPage.append(newTodoPanel);
 newTodoPanel.append(newTodoForm);
@@ -208,15 +201,27 @@ divForDueDate.append(labelForDueDate, inputForDueDate);
 divForTodoDescription.append(labelForDescription, inputForDescription);
 divForInputWrapper.append(selectForSelectAFolder, spanForDownArrow);
 
-// select a folder dropdown
 allProjects.forEach((project) => {
 
     const projectFolderOption = document.createElement('li');
     projectFolderOption.setAttribute('value', project.name);
     projectFolderOption.textContent = project.name;
+    projectFolderOption.className = 'folder-list-item';
     
     optionsForSelectAFolder.append(projectFolderOption);
 
+});
+
+optionsForSelectAFolder.addEventListener('click', (event) => {
+
+    const item = event.target.closest('li');
+    if (item.tagName === 'LI') {
+        console.log(event.target);
+        console.log(item.value);
+        console.log(item.getAttribute("value"));
+        selectForSelectAFolder.value = item.getAttribute("value");
+    }
+        
 });
 
 addNewTodoInFolder();
