@@ -117,6 +117,7 @@ newTodoForm.addEventListener('submit', (event) => {
     });
 
 // repopulate page folder list after new todo form is submitted
+
     taskFolderList.replaceChildren();
 
     allProjects.forEach((project) => {
@@ -132,8 +133,6 @@ newTodoForm.addEventListener('submit', (event) => {
         const todoProjectDeleteButton = document.createElement('button');
         todoProjectDeleteButton.className = 'project-delete-btn';
         todoProjectDeleteButton.type = 'button';
-
-        // add click event listener to delete folder
 
         const todoProjectName = document.createElement('span');
         todoProjectName.className = 'project-name';
@@ -158,23 +157,29 @@ const divForSelectAFolder = document.createElement('div');
 divForSelectAFolder.id = 'folder-dropdown';
 divForSelectAFolder.className = 'dropdown';
 
-function closeDropdown() {
-    optionsForSelectAFolder.classList.add('is-closed');
+function openDropdown() {
+    optionsForSelectAFolder.classList.add('is-open');
 }
 
-function openDropdown() {
-    optionsForSelectAFolder.classList.remove('is-closed');
+function closeDropdown() {
+    optionsForSelectAFolder.classList.remove('is-open');
 }
 
 const divForInputWrapper = document.createElement('div');
 divForInputWrapper.className = 'input-wrapper';
 divForInputWrapper.addEventListener('click', () => {
-    closeDropdown();
+    // if dropdown is open close it else open it
+    if (optionsForSelectAFolder.classList.contains('is-open')) {
+        closeDropdown();
+    } else {
+        openDropdown();
+    }
+    
 });
 
 document.addEventListener('click', (event) => {
   if (!divForInputWrapper.contains(event.target)) {
-    openDropdown();
+    closeDropdown();
   }
 });
 
@@ -195,6 +200,8 @@ labelForSelectAFolder.setAttribute('for', 'folder');
 labelForSelectAFolder.textContent = 'Select a folder';
 labelForSelectAFolder.className = 'select-a-folder-label';
 
+// when select a folder input is clicked when dropdown is open it should close
+// the calendar symbol is placed above drop down menu, it should be below
 const selectForSelectAFolder = document.createElement('input');
 selectForSelectAFolder.setAttribute('name', 'projectFolder');
 selectForSelectAFolder.setAttribute('list', 'folders');
