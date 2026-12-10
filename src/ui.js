@@ -101,6 +101,22 @@ newTodoForm.addEventListener('submit', (event) => {
 
     newTodoForm.reset();
 
+// repopulate folder list dropdown after new todo form is submitted
+
+    optionsForSelectAFolder.replaceChildren();
+
+    allProjects.forEach((project) => {
+
+        const projectFolderOption = document.createElement('li');
+        projectFolderOption.setAttribute('value', project.name);
+        projectFolderOption.textContent = project.name;
+        projectFolderOption.className = 'folder-list-item';
+        
+        optionsForSelectAFolder.append(projectFolderOption);
+
+    });
+
+// repopulate page folder list after new todo form is submitted
     taskFolderList.replaceChildren();
 
     allProjects.forEach((project) => {
