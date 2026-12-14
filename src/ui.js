@@ -22,6 +22,11 @@ taskFolderSection.className = 'folder-column';
 const taskFolderList = document.createElement('ul');
 taskFolderList.id = 'task-folder-list';
 
+// ###############
+// ###############
+// ###############
+// uncomment this to make it work again
+// ###############
 homePageContentDiv.append(mainTodoProjectsPage);
 
 mainTodoProjectsPage.append(taskFolderSection);
@@ -72,6 +77,11 @@ todoProjectButton.textContent = 'NEW TODO';
 // add click event listener to new note button
 todoProjectButton.addEventListener('click', whenNewNoteClicked);
 
+// ###############
+// ###############
+// ###############
+// uncomment this to make it work again
+// ###############
 homePageContentDiv.prepend(todoProjectButtonDiv);
 todoProjectButtonDiv.append(todoProjectButton);
 
@@ -272,6 +282,27 @@ optionsForSelectAFolder.addEventListener('click', (event) => {
     }
         
 });
+
+// homePageContentDiv.addEventListener('click', (event) => {
+// //   Check if the clicked element (or its parent) is a delete button
+//     const projectDeleteBtn = event.target.closest('.todo-project-btn');
+
+//     console.log(projectDeleteBtn);
+
+// });
+
+// homePageDivDiv.addEventListener('click', (event) => {
+//   // Make sure the click is on the project button (or text inside it), not the delete button
+//   const projectBtn = event.target.closest('.todo-project-btn');
+//   if (!projectBtn) return;
+
+//   const todoProjectLi = projectBtn.closest('.todo-project'); // or .closest('li')
+//   const projectId = todoProjectLi.dataset.id;
+
+//   console.log(todoProjectLi); // <li class="todo-project" data-id="...">
+//   console.log(projectId);     // "934b5acb-582e-4a6d-b596-04f9eb7792f5"
+// });
+
 
 addNewTodoInFolder();
 

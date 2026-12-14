@@ -11,9 +11,11 @@ import { allProjects } from "./todo-item-projects.js";
 import { getTodoItems } from "./local-browser-storage.js";
 import { getTodoProjects } from "./local-browser-storage.js";
 import "./ui.js";
+import "./folder-page.js";
 import { format } from "date-fns";
 import "./new-todo-form.js"
 import { contentDiv } from "./delete-folder-btn.js"
+import { homePageContentDiv } from "./folder-btn.js"
 
 // todoItem.greet();
 console.log("allProjects array");
