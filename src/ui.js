@@ -1,6 +1,8 @@
 /*
 notes
-loop through the allProjects array and append the list element with that corresponds to the project name
+what to do next
+make sure the todo item delete button works
+add in when the todo item is due onto the item li
 */
 
 import { allProjects, addNewTodoInFolder } from "./todo-item-projects.js";
@@ -19,12 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let activeFolder = getActiveFolder();
 
-    console.log('getActiveFolder()');
-    console.log(activeFolder);
-
     if (activeFolder.length > 0) {
-        console.log('work?');
-        console.log(activeFolder);
+
         // activeFolder holds the id as a string
         loadFolderPage(activeFolder);
         return;

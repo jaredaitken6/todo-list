@@ -476,11 +476,19 @@ input[type="date"] {
 
 .todo-btn {
     flex: 1;
-    text-align: left;
     font-size: var(--main-font-size);
     border: none;
     border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 0.3rem;
+}
+
+.todo-btn-title {
+    text-align: left;
+}
+
+.todo-date-due-btn {
+    text-align: right;
+    padding-right: 0.8rem;
 }
 
 .todo-delete-btn {

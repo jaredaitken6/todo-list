@@ -7,23 +7,30 @@ import { isEmpty } from './checkInputEmpty.js';
 // }
 
 // todo items array with no dates. these todo's have no urgency
-export const todoItemsWithNoDateValues = []
+export const todoItemsWithNoDateValues = [...todoItemsArray]
 
 for (const todoItem of todoItemsArray) {
   
-  if (isEmpty(todoItem.todoDueDate)) {
-    todoItemsWithNoDateValues.push(todoItem);
-  } 
+  // if (isEmpty(todoItem.todoDueDate)) {
+    // todoItemsWithNoDateValues.push(todoItem);
+  // } 
 }
+
+// for (let i = 1; i <= 5; i++) {
+//   todoItemsWithNoDateValues.push(todoItemsArray.length);
+// }
+
+
 
 // todo items array with dates. these todo's will have an urgency.
 export const todoItemsWithDateValues = []
 
 for (const todoItem of todoItemsArray) {
-  
-  if (!isEmpty(todoItem.todoDueDate)) {
-    todoItemsWithDateValues.push(todoItem);
-  } 
+  todoItemsWithDateValues.push(todoItem.todoDueDate);
+  // if (!isEmpty(todoItem.todoDueDate)) {
+  //   // todoItemsWithDateValues.push(todoItem);
+  //   todoItemsWithDateValues.push('todoItem');
+  // } 
 }
 
 // putting the todoDueDate property of each todo item into the new Date() constructor
@@ -53,10 +60,12 @@ const todoItemsInMilliseconds = todoItemsWithDate.map(todoItem => ({
 
 // find the percentages for each date relative to the scale of current date to furthest date
 // the todo items with percentages instead of dates array
-const todoItemsInPercentages = todoItemsInMilliseconds.map(todoItem => ({
-  ...todoItem,
-  todoDueDate: (todoItem.todoDueDate / fromCurrentToFurthestDate) * 100
-}));
+// export let todoItemsInPercentages = todoItemsInMilliseconds.map(todoItem => ({
+//   ...todoItem,
+//   todoDueDate: (todoItem.todoDueDate / fromCurrentToFurthestDate) * 100
+// }));
+
+export let todoItemsInPercentages = todoItemsArray;
 
 
 

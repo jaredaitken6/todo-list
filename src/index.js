@@ -15,6 +15,7 @@ import "./ui.js";
 import "./folder-page.js";
 import { format } from "date-fns";
 import "./new-todo-form.js"
+import "./delete-todo-btn.js"
 import { contentDiv } from "./delete-folder-btn.js"
 import { homePageContentDiv } from "./folder-btn.js"
 

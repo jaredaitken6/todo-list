@@ -30,6 +30,4 @@ export function getActiveFolder() {
 
 export function setActiveFolder(activeFolder) {
     sessionStorage.setItem("activeFolder", JSON.stringify(activeFolder));
-    console.log('IS THIS ACTIVE FOLDER ID?????');
-    console.log(typeof activeFolder);
 }

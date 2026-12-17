@@ -10,9 +10,6 @@ homePageContentDiv.addEventListener('click', (event) => {
 
   const projectBtnLi = event.target.closest('.todo-project');
 
-  console.log("projectBtnLi.getAttribute('data-id')");
-  console.log(typeof projectBtnLi.getAttribute('data-id'));
-
   loadFolderPage(projectBtnLi.getAttribute('data-id'));
   setActiveFolder(projectBtnLi.getAttribute('data-id'));
   // console.log(projectBtnLi.getAttribute('data-id'));

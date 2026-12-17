@@ -1,5 +1,9 @@
 import { getTodoProjects } from "./local-browser-storage.js";
 import { getTodoItems } from "./local-browser-storage.js";
+import { todoItemsInPercentages } from "./todo-due-date.js";
+import { todoItemsArray } from "./todo-item.js";
+import { isEmpty } from './checkInputEmpty.js';
+import { differenceInCalendarDays } from 'date-fns';
 
 // document.addEventListener('DOMContentLoaded', () => {
 
@@ -12,6 +16,8 @@ export function loadFolderPage(activeFolderId) {
 
     let activeFolderName;
 
+    console.log('localStorageTodoItemsArray');
+    console.log(localStorageTodoItemsArray);
 
 
 // find the right folder page title
@@ -29,15 +35,6 @@ export function loadFolderPage(activeFolderId) {
 
     const h1TodoProjectsPage = document.createElement('h1');
     h1TodoProjectsPage.textContent = activeFolderName;
-    // end of example
-
-    // what the page will look like
-
-    // title: todo's in "name of folder"
-    // list of todo's in that folder
-    // every todo will have a delete button
-    // every todo will have an edit button
-
 
     const mainTodoFolderPage = document.createElement('main');
     mainTodoFolderPage.className = 'todo-folder-page';
@@ -71,14 +68,13 @@ export function loadFolderPage(activeFolderId) {
     for (let i = 0; i < localStorageTodoItemsArray.length; i++) {
 
         if (localStorageTodoItemsArray[i].projectId === activeFolderId) {
-            console.log('localStorageTodoItemsArray[i].todoTitle');
-            console.log(localStorageTodoItemsArray[i].todoTitle);
 
             const todoItemLi = document.createElement('li');
             todoItemLi.className = 'todo-item';
+            todoItemLi.dataset.id = localStorageTodoItemsArray[i].projectId;
 
             const todoItemBtn = document.createElement('button');
-            todoItemBtn.className = 'todo-btn';
+            todoItemBtn.className = 'todo-btn todo-btn-title';
             todoItemBtn.type = 'button';
 
             const todoItemBtnSpan = document.createElement('span');
@@ -90,9 +86,31 @@ export function loadFolderPage(activeFolderId) {
             todoItemDeleteBtn.type = 'button';
             todoItemDeleteBtn.textContent = '\u00D7';
 
+            let todoDueDate = new Date(`${localStorageTodoItemsArray[i].todoDueDate}T00:00:00`);
+
+            let betweenNowAndDueDate = differenceInCalendarDays(todoDueDate, new Date());
+
+            const todoDateDueBtn = document.createElement('button');
+            todoDateDueBtn.className = 'todo-date-due-btn todo-btn';
+            todoDateDueBtn.type = 'button';
+            // todoDateDueBtn.textContent = betweenNowAndDueDate;
+
+            if (betweenNowAndDueDate > 1) {
+                todoDateDueBtn.textContent = `Due in ${betweenNowAndDueDate} days`;
+            } else if (betweenNowAndDueDate === 0) {
+            } else if (betweenNowAndDueDate === 1) {
+                todoDateDueBtn.textContent = `due in ${betweenNowAndDueDate} day`;
+            } else if (betweenNowAndDueDate < -1) {
+                todoDateDueBtn.textContent = `${Math.abs(betweenNowAndDueDate)} days over due`;
+            } else if (betweenNowAndDueDate === -1) {
+                todoDateDueBtn.textContent = `${Math.abs(betweenNowAndDueDate)} day over due`;
+            }
+
             taskFolderTodoList.append(todoItemLi);
             todoItemLi.append(todoItemBtn);
             todoItemBtn.append(todoItemBtnSpan);
+
+            todoItemLi.append(todoDateDueBtn);
 
             todoItemLi.append(todoItemDeleteBtn);
 
