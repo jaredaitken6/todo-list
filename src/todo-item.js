@@ -2,7 +2,7 @@
 
 import { getTodoItems, getTodoProjects } from "./local-browser-storage.js"
 
-export function createTodoItem(todoTitle, todoDescription, projectName, todoDueDate) { 
+export function createTodoItem(todoTitle, todoDescription, projectName, todoDueDate, todoId) { 
 
   return {
     todoTitle: todoTitle,
@@ -10,7 +10,8 @@ export function createTodoItem(todoTitle, todoDescription, projectName, todoDueD
     // todoPriority: todoPriority,
     // todoDoneCheck: todoDoneCheck,
     projectName: projectName,
-    todoDueDate: todoDueDate
+    todoDueDate: todoDueDate, 
+    todoId: todoId
     // projectId: crypto.randomUUID(),
     // based on the project name will determine what the to do items projectId is going to be
     // greet() {

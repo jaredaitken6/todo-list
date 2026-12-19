@@ -1,6 +1,8 @@
 import { allProjects } from "./todo-item-projects.js"
 import { setTodoProjects, setTodoItems, getTodoProjects, getTodoItems } from "./local-browser-storage.js"
 import { todoItemsArray } from "./todo-item.js";
+import { homePage } from "./ui.js";
+import { setActiveFolder } from "./session-storage.js";
 
 export const contentDiv = document.getElementById('content');
 
@@ -12,72 +14,70 @@ contentDiv.addEventListener('click', (event) => {
     const todoItem = todoDeleteBtn.closest('.todo-item');
     todoItem.remove();
 
-    const todoProjectId = todoItem.dataset.id;
+    const todoId = todoItem.dataset.id;
 
-    console.log(todoProjectId);
+    console.log(todoId);
 
-    // remove the folder from allProjects array 
-    // then set the array to local storage
+    // the project id of the todo item that got deleted
+    let todoItemsProjectIdFound;
 
+    for (let i = 0; i < todoItemsArray.length; i++) {
+      if (todoItemsArray[i].todoId === todoId) {
+        todoItemsProjectIdFound = todoItemsArray[i].projectId;
+      }
+    }
 
-    // allProjects = allProjects.filter((card) => card.id !== 2);
-//     console.log('event');
-//     console.log(event.target.closest(".todo-project"));
-//     // console.log(todoProject);
+    // find the todo item that has the same id inside of the todoItemsArray remove it and set the array to local storage
 
-//     const projectId = todoProject.dataset.id;
+    const index = todoItemsArray.findIndex((item) => item.todoId === todoId);
 
-//     console.log(projectId);
+    if (index !== -1) {
+        todoItemsArray.splice(index, 1);
+    }
 
-//     const index = allProjects.findIndex((project) => project.id === projectId);
+    setTodoItems(todoItemsArray);
 
-//     if (index !== -1) {
-//       allProjects.splice(index, 1);
-//     }
+    console.log(getTodoItems());
 
-//     console.log('todoItemsArray');
-//     console.log(todoItemsArray);
+    // check if todoItemsArray has any more todos that have the same projectId number as the one that just got deleted, if not then delete the project folder that has the same id. then go back to the home page.
 
-//     // todoItemsArray.forEach((item, index) => {
-//     //   console.log(item.projectId);
-//     //   if (item.projectId === projectId) {
-//     //     todoItemsArray.splice(index, 1);
-//     //     // console.log(index);
-//     //   }
-//     // });
+    const noTodoItemsInFolder = !todoItemsArray.some(item => item.projectId === todoId);
 
-//     for (let i = todoItemsArray.length - 1; i >= 0; i--) {
-//       if (todoItemsArray[i].projectId === projectId) {
-//         todoItemsArray.splice(i, 1);
-//         // console.log(index);
-//       }
-//     }
+    if (noTodoItemsInFolder) {
+      let getTodoProjectsArray = getTodoProjects();
+      console.log('getTodoProjectsArray');
+      console.log(getTodoProjectsArray);
+
+      // find the project folder and delete it
+
+      for (let i = 0; i < getTodoProjectsArray.length; i++) {
+        if (getTodoProjectsArray[i].id === todoItemsProjectIdFound) {
+          console.log('hi');
+          getTodoProjectsArray.splice(i, 1);
+          console.log(getTodoProjectsArray);
+          setTodoProjects(getTodoProjectsArray);
+          console.log(getTodoProjects());
+          
+        }
+      }
+
+      // when todo is delete go back to home/reload home page elements
+
+      
+
+      homePage();
+
+      // contentDiv.replaceChildren();
+      // replace the ul
+
+      // fix the active folder
+      setActiveFolder('');
+      location.reload();
+
+    }
 
     
-//     console.log(allProjects);
-//     console.log('todoItemsArray');
-//     console.log(todoItemsArray);
-// // uncomment out this to make program work!!!!
-//     setTodoProjects(allProjects);
-//     setTodoItems(todoItemsArray);
 
-    // console.log(getTodoProjects());
-    // console.log(getTodoItems());
-
-    // go through the todo items array and delete the items that have the project name as the folder name
-    // does the todo items array project name match the folder name in the allProjects array
-
-    // numbers = numbers.filter(num => num > 10);
-
-    // if projectId equals item.projectId then delete it from todoItemsArray
-
-    // todoItemsArray.forEach((item) => {
-    //   console.log(item.projectId);
-    // });
-
-    // todoItemsArray = todoItemsArray.filter(item => item.project === projectId);
-
-    // console.log(todoItemsArray);
 
   }
     
