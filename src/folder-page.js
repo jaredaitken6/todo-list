@@ -4,6 +4,8 @@ import { todoItemsInPercentages } from "./todo-due-date.js";
 import { todoItemsArray } from "./todo-item.js";
 import { isEmpty } from './checkInputEmpty.js';
 import { differenceInCalendarDays } from 'date-fns';
+import { setActiveFolder } from "./session-storage.js";
+import { homePage } from "./ui.js";
 
 // document.addEventListener('DOMContentLoaded', () => {
 
@@ -118,8 +120,36 @@ export function loadFolderPage(activeFolderId) {
         }
     }
 
+    const nav = document.createElement('nav');
+    nav.className = 'folder-page-nav';
+    nav.setAttribute('aria-label', 'Folder page navigation');
+    
+    const backButtonLink = document.createElement('a');
+    backButtonLink.href = '#home';
+    backButtonLink.className = 'back-home-link';
+    backButtonLink.textContent = '\u2190 Back';
 
-    homePageContentDiv.replaceChildren(mainTodoFolderPage);
+    nav.append(backButtonLink);
+
+    backButtonLink.addEventListener('click', (event) => {
+        event.preventDefault(); 
+
+        homePage();
+        
+        location.reload();
+
+        // contentDiv.replaceChildren();
+        // replace the ul
+
+        // fix the active folder
+        setActiveFolder('');
+    
+  });
+
+
+    homePageContentDiv.replaceChildren(nav, mainTodoFolderPage);
+
+    
 
 
 
