@@ -15,6 +15,7 @@ contentDiv.addEventListener('click', (event) => {
     todoItem.remove();
 
     const todoId = todoItem.dataset.id;
+    const projectId = todoItem.dataset.projectId;
 
     console.log(todoId);
 
@@ -37,12 +38,14 @@ contentDiv.addEventListener('click', (event) => {
 
     setTodoItems(todoItemsArray);
 
+    console.log('getTodoItems()');
     console.log(getTodoItems());
 
     // check if todoItemsArray has any more todos that have the same projectId number as the one that just got deleted, if not then delete the project folder that has the same id. then go back to the home page.
 
-    const noTodoItemsInFolder = !todoItemsArray.some(item => item.projectId === todoId);
-
+    const noTodoItemsInFolder = !todoItemsArray.some(item => item.projectId === projectId);
+console.log('noTodoItemsInFolder');
+console.log(noTodoItemsInFolder);
     if (noTodoItemsInFolder) {
       let getTodoProjectsArray = getTodoProjects();
       console.log('getTodoProjectsArray');
@@ -63,7 +66,7 @@ contentDiv.addEventListener('click', (event) => {
 
       // when todo is delete go back to home/reload home page elements
 
-      
+      // these might need to go into the if statement above.
 
       homePage();
 
@@ -72,7 +75,7 @@ contentDiv.addEventListener('click', (event) => {
 
       // fix the active folder
       setActiveFolder('');
-      location.reload();
+      // location.reload();
 
     }
 

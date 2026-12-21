@@ -72,6 +72,7 @@ export function loadFolderPage(activeFolderId) {
             const todoItemLi = document.createElement('li');
             todoItemLi.className = 'todo-item';
             todoItemLi.dataset.id = localStorageTodoItemsArray[i].todoId;
+            todoItemLi.dataset.projectId = localStorageTodoItemsArray[i].projectId;
 
             const todoItemBtn = document.createElement('button');
             todoItemBtn.className = 'todo-btn todo-btn-title';

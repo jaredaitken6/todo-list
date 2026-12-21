@@ -1,7 +1,6 @@
 /*
 notes
 what to do next
-when deleting the last todo in a folder it should also delete the folder
 when i left the folder input blank the task got put into a blank folder, it should be default folder
 add a back button on the folder page
 */
