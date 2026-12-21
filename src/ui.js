@@ -1,7 +1,7 @@
 /*
 notes
 what to do next
-when i left the folder input blank the task got put into a blank folder, it should be default folder
+
 add a back button on the folder page
 */
 
@@ -13,6 +13,7 @@ import { todoItemsArray } from "./todo-item.js";
 import { getTodoProjects } from "./local-browser-storage.js"
 import { getActiveFolder } from "./session-storage.js"
 import { loadFolderPage } from "./folder-page.js"
+import { isEmpty } from "./checkInputEmpty.js"
 
 export function homePage() {
 
@@ -110,8 +111,14 @@ export function homePage() {
             const data = Object.fromEntries(formData);
             // create todo id's right here
             let todoId = crypto.randomUUID();
+            let folderInputContent;
+            if (isEmpty(data.projectFolder) || data.projectFolder === 'default') {
+                folderInputContent = 'Default';
+            } else {
+                folderInputContent = data.projectFolder;
+            }
 
-            addTodo(createTodoItem(data.todoName, data.todoDescription, data.projectFolder, data.dueDate, todoId));
+            addTodo(createTodoItem(data.todoName, data.todoDescription, folderInputContent, data.dueDate, todoId));
 
             addNewTodoInFolder();
 
@@ -213,6 +220,7 @@ export function homePage() {
         inputForTodoName.setAttribute('name', 'todoName');
         inputForTodoName.type = 'text';
         inputForTodoName.id = 'todo-name';
+        inputForTodoName.setAttribute('autocomplete', 'off');
 
         const labelForSelectAFolder = document.createElement('label');
         labelForSelectAFolder.setAttribute('for', 'folder');

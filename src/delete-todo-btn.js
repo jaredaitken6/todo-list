@@ -70,12 +70,14 @@ console.log(noTodoItemsInFolder);
 
       homePage();
 
+      location.reload();
+
       // contentDiv.replaceChildren();
       // replace the ul
 
       // fix the active folder
       setActiveFolder('');
-      // location.reload();
+      
 
     }
 
