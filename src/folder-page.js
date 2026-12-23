@@ -33,7 +33,6 @@ export function loadFolderPage(activeFolderId) {
             
         }
     }
-    
 
     const h1TodoProjectsPage = document.createElement('h1');
     h1TodoProjectsPage.textContent = activeFolderName;
@@ -127,7 +126,7 @@ export function loadFolderPage(activeFolderId) {
     const backButtonLink = document.createElement('a');
     backButtonLink.href = '#home';
     backButtonLink.className = 'back-home-link';
-    backButtonLink.textContent = '\u2190 Back';
+    backButtonLink.textContent = '\u2190Back';
 
     nav.append(backButtonLink);
 

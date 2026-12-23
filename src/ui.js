@@ -2,7 +2,7 @@
 notes
 what to do next
 
-add a back button on the folder page
+add a way to edit the todo task
 */
 
 import { allProjects, addNewTodoInFolder } from "./todo-item-projects.js";

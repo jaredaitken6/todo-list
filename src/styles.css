@@ -522,6 +522,21 @@ input[type="date"] {
     color: var(--text-primary);
 }
 
+/* folder page back button */
+
+.folder-page-nav {
+    padding: 0.4rem 1rem;
+}
+
+.back-home-link {
+    font-size: var(--input-font-size);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 400;
+
+}
+
 
 
 
